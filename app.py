@@ -82,27 +82,6 @@ def serve_pdf(doc_id):
 
 @app.post("/api/fin-rag")
 def answer():
-    url, key = supabase_config()
-    if not url or not key:
-        return jsonify(message="Layanan akun FIN RAG belum dikonfigurasi."), 503
-    auth = request.headers.get("Authorization", "")
-    if not auth.startswith("Bearer "):
-        return jsonify(message="Masuk ke akun FIN RAG untuk mengirim pertanyaan."), 401
-    auth_request = Request(
-        f"{url}/auth/v1/user",
-        headers={"Authorization": auth, "apikey": key},
-    )
-    try:
-        with urlopen(auth_request, timeout=8, context=ssl.create_default_context(cafile=certifi.where())) as response:
-            if not json.load(response).get("id"):
-                return jsonify(message="Sesi akun tidak valid."), 401
-    except HTTPError as error:
-        with error:
-            if error.code in (401, 403):
-                return jsonify(message="Sesi berakhir. Silakan masuk kembali."), 401
-        return jsonify(message="Layanan akun sedang tidak tersedia."), 503
-    except (URLError, TimeoutError, ValueError):
-        return jsonify(message="Layanan akun sedang tidak tersedia."), 503
     handler = FlaskRequestAdapter()
     FINCRAGRequestHandler.do_POST(handler)
     return handler.response()

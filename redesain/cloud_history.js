@@ -67,7 +67,7 @@ async function connectCloudHistory() {
     const user = session?.user ?? null;
     credentials.hidden = !!user;
     logout.hidden = !user;
-    state.textContent = user ? 'Masuk sebagai ' + user.email : 'Masuk untuk menyimpan dan melanjutkan riwayat chat.';
+    state.textContent = user ? 'Masuk sebagai ' + user.email : 'Masuk untuk menyimpan dan melanjutkan riwayat chat. Chat tanpa login tidak disimpan.';
     if (initialized && owner === user?.id) return;
     if (initialized) {
       chats.clear();

@@ -1780,11 +1780,6 @@ HTML_PAGE = """<!DOCTYPE html>
     const questionEl= document.getElementById('ragQuestion');
     const followupEl= document.getElementById('ragFollowup');
     if (!question) {questionEl.focus();return}
-    if(document.body.hasAttribute('data-cloud-history') && !window.finragCloud?.session){
-      if(window.finragCloud) window.finragCloud.showAccount();
-      else statusEl.textContent='Layanan akun belum siap. Coba muat ulang halaman.';
-      return;
-    }
     const preSourceIds = getCheckedSources();
     if (!preSourceIds.length) { statusEl.textContent='Pilih minimal satu jurnal sumber.'; return; }
 
@@ -1806,7 +1801,6 @@ HTML_PAGE = """<!DOCTYPE html>
       const body = { question, source_ids: preSourceIds };
       if (isFollowup && previousAnsweredQuestion) body.previous_question = previousAnsweredQuestion;
       const headers={'Content-Type':'application/json'};
-      if(window.finragCloud) headers.Authorization='Bearer '+window.finragCloud.session.access_token;
       const res = await fetch('/api/fin-rag', { method:'POST', headers, body:JSON.stringify(body) });
       const data = await res.json();
       if(accountId!==window.finragCloud?.session?.user.id)return;
