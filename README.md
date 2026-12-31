@@ -1,5 +1,7 @@
 # FIN-CRAG | Financial Corrective Agentic RAG
 
+[Versi FIN RAG Python untuk Vercel dan Supabase](fin-rag-python/README.md)
+
 > **Sistem Temu Kembali Informasi (STKI) Finansial Terverifikasi Berstandar Akademik terhadap Laporan Tahunan Bank KBMI 4 BEI (BBCA, BBRI, BMRI, BBNI) — Zero External AI API Dependency.**
 
 [![Next.js](https://img.shields.io/badge/Next.js-15.5.28-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)

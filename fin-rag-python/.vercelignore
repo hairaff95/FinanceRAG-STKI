@@ -1,0 +1,10 @@
+.env.local
+.env
+.env.*.local
+.venv/
+**/__pycache__/
+*.ipynb
+docs/
+assets/
+redesain/Screenshot*.png
+redesain/ruang-riset-finansial.webp

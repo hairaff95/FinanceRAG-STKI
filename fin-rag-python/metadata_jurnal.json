@@ -1,0 +1,300 @@
+[
+  {
+    "doc_id": "DOC_01",
+    "judul": "Analisis Sentimen Pada Ulasan Aplikasi BCA Mobile Menggunakan BM25 Dan Improved K-Nearest Neighbor",
+    "penulis": [
+      "Indriya Dewi Onantya",
+      "Indriati Indriati",
+      "Putra Pandu Adikara"
+    ],
+    "tahun": 2019,
+    "bahasa": "id",
+    "halaman": 6,
+    "sumber_portal": "Garuda",
+    "nama_jurnal": "Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK)",
+    "url_akses": "https://garuda.kemdiktisaintek.go.id/documents/detail/1220002",
+    "filepath": "corpus_pdf/DOC_01.pdf"
+  },
+  {
+    "doc_id": "DOC_02",
+    "judul": "Pemerolehan Informasi pada Alkitab Berbahasa Indonesia Menggunakan Metode BM25 dan Query Expansion Word2Vec",
+    "penulis": [
+      "Pretty Natalia Hutapea",
+      "Putra Pandu Adikara",
+      "Yuita Arum Sari"
+    ],
+    "tahun": 2021,
+    "bahasa": "id",
+    "halaman": 9,
+    "sumber_portal": "Garuda",
+    "nama_jurnal": "Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK)",
+    "url_akses": "https://garuda.kemdiktisaintek.go.id/documents/detail/2396237",
+    "filepath": "corpus_pdf/DOC_02.pdf"
+  },
+  {
+    "doc_id": "DOC_03",
+    "judul": "Temu Kembali Informasi pada Berita Olahraga Berbahasa Indonesia dengan Seleksi Fitur Term Frequency dan Metode BM25",
+    "penulis": [
+      "Penulis J-PTIIK UB"
+    ],
+    "tahun": 2020,
+    "bahasa": "id",
+    "halaman": 7,
+    "sumber_portal": "Garuda",
+    "nama_jurnal": "Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK)",
+    "url_akses": "https://garuda.kemdiktisaintek.go.id/documents/detail/2189293",
+    "filepath": "corpus_pdf/DOC_03.pdf"
+  },
+  {
+    "doc_id": "DOC_04",
+    "judul": "Pencarian Berita Berbahasa Indonesia Menggunakan Metode BM25",
+    "penulis": [
+      "Khalisma Frinta"
+    ],
+    "tahun": 2019,
+    "bahasa": "id",
+    "halaman": 7,
+    "sumber_portal": "Garuda",
+    "nama_jurnal": "Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK)",
+    "url_akses": "https://garuda.kemdiktisaintek.go.id/documents/detail/877668",
+    "filepath": "corpus_pdf/DOC_04.pdf"
+  },
+  {
+    "doc_id": "DOC_05",
+    "judul": "Temu Kembali Informasi Berita Berbahasa Indonesia menggunakan Metode BM25F",
+    "penulis": [
+      "Puteri Aulia Indrasti"
+    ],
+    "tahun": 2020,
+    "bahasa": "id",
+    "halaman": 9,
+    "sumber_portal": "Garuda",
+    "nama_jurnal": "Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK)",
+    "url_akses": "https://garuda.kemdiktisaintek.go.id/documents/detail/2189708",
+    "filepath": "corpus_pdf/DOC_05.pdf"
+  },
+  {
+    "doc_id": "DOC_06",
+    "judul": "Temu Kembali Informasi Lintas Bahasa untuk Dokumen Berita Berbahasa Indonesia-Inggris Menggunakan Metode BM25",
+    "penulis": [
+      "Penulis J-PTIIK UB"
+    ],
+    "tahun": 2019,
+    "bahasa": "id",
+    "halaman": 8,
+    "sumber_portal": "Garuda",
+    "nama_jurnal": "Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK)",
+    "url_akses": "https://garuda.kemdiktisaintek.go.id/documents/detail/992332",
+    "filepath": "corpus_pdf/DOC_06.pdf"
+  },
+  {
+    "doc_id": "DOC_07",
+    "judul": "Analisis Sentimen Publik terhadap Isu Pembuatan CBDC di Indonesia Menggunakan IndoBERT",
+    "penulis": [
+      "Penulis AICOMS Politap"
+    ],
+    "tahun": 2024,
+    "bahasa": "id",
+    "halaman": 10,
+    "sumber_portal": "DOAJ",
+    "nama_jurnal": "Applied Information Technology and Computer Science (AICOMS)",
+    "url_akses": "https://jurnal.politap.ac.id/index.php/aicoms/article/view/2213",
+    "filepath": "corpus_pdf/DOC_07.pdf"
+  },
+  {
+    "doc_id": "DOC_08",
+    "judul": "Analisis Sentimen Komentar Youtube terhadap Kondisi Bursa Saham Indonesia akibat Isu Pengunduran Serempak Dewan BEI Menggunakan IndoBERT",
+    "penulis": [
+      "Penulis AICOMS Politap"
+    ],
+    "tahun": 2026,
+    "bahasa": "id",
+    "halaman": 9,
+    "sumber_portal": "DOAJ",
+    "nama_jurnal": "Applied Information Technology and Computer Science (AICOMS)",
+    "url_akses": "https://jurnal.politap.ac.id/index.php/aicoms/article/view/2218",
+    "filepath": "corpus_pdf/DOC_08.pdf"
+  },
+  {
+    "doc_id": "DOC_09",
+    "judul": "Analisis Perbandingan Metode Klasifikasi Sentimen Berita Saham",
+    "penulis": [
+      "Penulis Unmuhjember"
+    ],
+    "tahun": 2024,
+    "bahasa": "id",
+    "halaman": 7,
+    "sumber_portal": "DOAJ",
+    "nama_jurnal": "Jurnal Penelitian IPTEKS Universitas Muhammadiyah Jember",
+    "url_akses": "https://ejurnal.unmuhjember.ac.id/index.php/PENELITIAN_IPTEKS/article/view/1479",
+    "filepath": "corpus_pdf/DOC_09.pdf"
+  },
+  {
+    "doc_id": "DOC_10",
+    "judul": "Analisis Dinamika Harga Saham yang Dipengaruhi oleh Analisis Sentimen di Media Sosial Menggunakan Algoritma Support Vector Machine",
+    "penulis": [
+      "Penulis ITS"
+    ],
+    "tahun": 2023,
+    "bahasa": "id",
+    "halaman": 7,
+    "sumber_portal": "DOAJ",
+    "nama_jurnal": "Jurnal Sains dan Seni ITS",
+    "url_akses": "https://ejurnal.its.ac.id/index.php/sains_seni/article/view/107080",
+    "filepath": "corpus_pdf/DOC_10.pdf"
+  },
+  {
+    "doc_id": "DOC_11",
+    "judul": "Towards Reducing Hallucination in Extracting Information from Financial Reports using Large Language Models",
+    "penulis": [
+      "Bhaskarjit Sarmah",
+      "Tianjie Zhu",
+      "Dhagash Mehta",
+      "Stefano Pasquali"
+    ],
+    "tahun": 2023,
+    "bahasa": "en",
+    "halaman": 5,
+    "sumber_portal": "arXiv",
+    "nama_jurnal": "arXiv Preprint cs.CL / q-fin.PM",
+    "url_akses": "https://arxiv.org/abs/2310.10760",
+    "filepath": "corpus_pdf/DOC_11.pdf"
+  },
+  {
+    "doc_id": "DOC_12",
+    "judul": "From BM25 to Corrective RAG: Benchmarking Retrieval Strategies for Text-and-Table Documents",
+    "penulis": [
+      "Meftun Akarsu",
+      "Recep Kaan Karaman",
+      "Christopher Mierbach"
+    ],
+    "tahun": 2026,
+    "bahasa": "en",
+    "halaman": 11,
+    "sumber_portal": "arXiv",
+    "nama_jurnal": "arXiv Preprint cs.IR",
+    "url_akses": "https://arxiv.org/abs/2604.01733",
+    "filepath": "corpus_pdf/DOC_12.pdf"
+  },
+  {
+    "doc_id": "DOC_13",
+    "judul": "Optimizing Retrieval Strategies for Financial Question Answering Documents in Retrieval-Augmented Generation Systems",
+    "penulis": [
+      "Penulis ICLR 2025 Workshop"
+    ],
+    "tahun": 2025,
+    "bahasa": "en",
+    "halaman": 15,
+    "sumber_portal": "arXiv",
+    "nama_jurnal": "arXiv Preprint cs.IR (ICLR 2025 Workshop)",
+    "url_akses": "https://arxiv.org/abs/2503.15191",
+    "filepath": "corpus_pdf/DOC_13.pdf"
+  },
+  {
+    "doc_id": "DOC_14",
+    "judul": "FinBERT2: A Specialized Bidirectional Encoder for Bridging the Gap in Finance-Specific Deployment of Large Language Models",
+    "penulis": [
+      "Xuan Xu et al."
+    ],
+    "tahun": 2025,
+    "bahasa": "en",
+    "halaman": 12,
+    "sumber_portal": "arXiv",
+    "nama_jurnal": "arXiv Preprint cs.IR",
+    "url_akses": "https://arxiv.org/abs/2506.06335",
+    "filepath": "corpus_pdf/DOC_14.pdf"
+  },
+  {
+    "doc_id": "DOC_15",
+    "judul": "Greenback Bears and Fiscal Hawks: Finance is a Jungle and Text Embeddings Must Adapt",
+    "penulis": [
+      "Peter Anderson",
+      "Mano Vikash Janardhanan",
+      "Jason He",
+      "Wei Cheng",
+      "Charlie Flanagan"
+    ],
+    "tahun": 2024,
+    "bahasa": "en",
+    "halaman": 9,
+    "sumber_portal": "arXiv",
+    "nama_jurnal": "arXiv Preprint cs.IR / q-fin",
+    "url_akses": "https://arxiv.org/abs/2411.07142",
+    "filepath": "corpus_pdf/DOC_15.pdf"
+  },
+  {
+    "doc_id": "DOC_16",
+    "judul": "Automatic Detection of Relevant Information, Predictions and Forecasts in Financial News through Topic Modelling with Latent Dirichlet Allocation",
+    "penulis": [
+      "Silvia García-Méndez et al."
+    ],
+    "tahun": 2024,
+    "bahasa": "en",
+    "halaman": 34,
+    "sumber_portal": "arXiv",
+    "nama_jurnal": "arXiv Preprint cs.CL",
+    "url_akses": "https://arxiv.org/abs/2404.01338",
+    "filepath": "corpus_pdf/DOC_16.pdf"
+  },
+  {
+    "doc_id": "DOC_17",
+    "judul": "Enhancing Financial RAG with Agentic AI and Multi-HyDE: A Novel Approach to Knowledge Retrieval and Hallucination Reduction",
+    "penulis": [
+      "Akshay Govind Srinivasan et al."
+    ],
+    "tahun": 2025,
+    "bahasa": "en",
+    "halaman": 14,
+    "sumber_portal": "arXiv",
+    "nama_jurnal": "arXiv Preprint cs.IR / cs.AI",
+    "url_akses": "https://arxiv.org/abs/2509.16369",
+    "filepath": "corpus_pdf/DOC_17.pdf"
+  },
+  {
+    "doc_id": "DOC_18",
+    "judul": "Enhancing Financial Report Question-Answering: A RAG System with Reranking Analysis",
+    "penulis": [
+      "Penulis Rutgers & Columbia"
+    ],
+    "tahun": 2026,
+    "bahasa": "en",
+    "halaman": 7,
+    "sumber_portal": "arXiv",
+    "nama_jurnal": "arXiv Preprint cs.IR",
+    "url_akses": "https://arxiv.org/abs/2603.16877",
+    "filepath": "corpus_pdf/DOC_18.pdf"
+  },
+  {
+    "doc_id": "DOC_19",
+    "judul": "Fine-Hybrid: Integration of BM25 and Finetuned SBERT to Enhance Search Relevance",
+    "penulis": [
+      "Wan Ahmad Gazali Kodri",
+      "Muhammad Haris",
+      "Rifqi Fitriadi"
+    ],
+    "tahun": 2025,
+    "bahasa": "en",
+    "halaman": 10,
+    "sumber_portal": "DOAJ",
+    "nama_jurnal": "Teknika — Institut Informatika Indonesia Surabaya",
+    "url_akses": "https://library.kab.ac.ug/Record/doaj-art-62fec3c2eb6c4d0989a930f10ffd5e1d/Details",
+    "filepath": "corpus_pdf/DOC_19.pdf"
+  },
+  {
+    "doc_id": "DOC_20",
+    "judul": "STTM: An Efficient Approach to Estimating News Impact on Stock Movement Direction using Topic Modeling",
+    "penulis": [
+      "A. Riabykh",
+      "D. Surzhko",
+      "M. Konovalikhin",
+      "S. Koltcov"
+    ],
+    "tahun": 2022,
+    "bahasa": "en",
+    "halaman": 46,
+    "sumber_portal": "DOAJ",
+    "nama_jurnal": "PeerJ Computer Science (Open Access, CC-BY 4.0)",
+    "url_akses": "https://peerj.com/articles/cs-1156/",
+    "filepath": "corpus_pdf/DOC_20.pdf"
+  }
+]
