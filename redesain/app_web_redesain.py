@@ -73,7 +73,7 @@ def get_engines():
             {"doc_id": d_id, "judul": c["metadata"]["judul"], "clean_text": c["clean_text"]}
             for d_id, c in corpus_processed.items()
         ]
-        semantic = SemanticFAISSEngine()
+        semantic = SemanticFAISSEngine(use_transformer=os.environ.get("VERCEL") != "1")
         semantic.fit(doc_items)
 
         ENGINES.update(

@@ -8,6 +8,8 @@ import os
 import math
 import json
 import warnings
+import re
+from collections import Counter
 from typing import List, Dict, Tuple, Any
 
 warnings.filterwarnings("ignore")
@@ -15,11 +17,6 @@ os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
 
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from sklearn.decomposition import TruncatedSVD, NMF
-from sklearn.feature_extraction.text import TfidfVectorizer
 
 
 # --- Vocabulary Mismatch Test Cases ---
@@ -66,12 +63,19 @@ class TopicModelingLSA:
     """Pemodelan topik laten berbasis SVD (LSA) dan Non-Negative Matrix Factorization (NMF)."""
 
     def __init__(self, n_components: int = 5, max_features: int = 1200):
+        from sklearn.decomposition import NMF, TruncatedSVD
+        from sklearn.feature_extraction.text import TfidfVectorizer
+
         self.n_components = n_components
         self.vectorizer = TfidfVectorizer(max_features=max_features, sublinear_tf=True)
         self.svd = TruncatedSVD(n_components=n_components, random_state=42)
         self.nmf = NMF(n_components=n_components, random_state=42, max_iter=250)
 
     def fit_lsa(self, corpus_texts: List[str], save_plot_path: str = "lsa_explained_variance.png"):
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+
         X = self.vectorizer.fit_transform(corpus_texts)
         self.svd.fit(X)
         self.nmf.fit(X)
@@ -152,6 +156,8 @@ class PurePythonCooccurrenceEmbedding:
                     if i != j:
                         cooccur[target_idx, indices[j]] += 1.0
 
+        from sklearn.decomposition import TruncatedSVD
+
         svd = TruncatedSVD(n_components=min(self.dim, V - 1), random_state=42)
         emb = svd.fit_transform(cooccur)
         norms = np.linalg.norm(emb, axis=1, keepdims=True)
@@ -174,13 +180,17 @@ class PurePythonCooccurrenceEmbedding:
 class SemanticFAISSEngine:
     """Mesin retrieval semantik padat (Dense Retrieval) dengan Cosine Distance."""
 
-    def __init__(self, model_name: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"):
+    def __init__(self, model_name: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+                 *, use_transformer: bool = True):
         self.model_name = model_name
         self.doc_ids: List[str] = []
         self.doc_metadata: List[Dict[str, Any]] = []
         self.doc_embeddings: np.ndarray = np.array([])
         self.has_st = False
+        self.model = None
 
+        if not use_transformer:
+            return
         try:
             from sentence_transformers import SentenceTransformer
             self.model = SentenceTransformer(model_name)
@@ -188,6 +198,19 @@ class SemanticFAISSEngine:
         except Exception:
             self.model = None
             self.has_st = False
+
+    @staticmethod
+    def _counts(text: str) -> Counter:
+        return Counter(re.findall(r"\b\w{2,}\b", text.lower()))
+
+    def _tfidf_row(self, counts: Counter) -> np.ndarray:
+        row = np.zeros(len(self.vocabulary))
+        for token, count in counts.items():
+            index = self.vocabulary.get(token)
+            if index is not None:
+                row[index] = (1.0 + math.log(count)) * self.idf[index]
+        norm = np.linalg.norm(row)
+        return row / norm if norm else row
 
     def fit(self, doc_items: List[Dict[str, Any]]):
         self.doc_ids = [d["doc_id"] for d in doc_items]
@@ -198,27 +221,40 @@ class SemanticFAISSEngine:
             emb = self.model.encode(texts, convert_to_numpy=True, normalize_embeddings=True)
             self.doc_embeddings = emb
         else:
-            # Fallback dense projection via TF-IDF + TruncatedSVD
             texts = [f"{d.get('judul', '')}. {d.get('clean_text', '')[:1000]}" for d in doc_items]
-            vec = TfidfVectorizer(max_features=1200, sublinear_tf=True)
-            X = vec.fit_transform(texts)
-            svd = TruncatedSVD(n_components=min(32, len(doc_items) - 1), random_state=42)
-            emb = svd.fit_transform(X)
+            counts = [self._counts(text) for text in texts]
+            term_frequency = Counter()
+            document_frequency = Counter()
+            for row in counts:
+                term_frequency.update(row)
+                document_frequency.update(row.keys())
+            terms = sorted(term_frequency, key=lambda token: (-term_frequency[token], token))[:1200]
+            self.vocabulary = {token: index for index, token in enumerate(terms)}
+            self.idf = np.array([
+                math.log((1 + len(counts)) / (1 + document_frequency[token])) + 1 for token in terms
+            ])
+            if not counts or not terms:
+                self.projection = np.zeros((len(terms), 0))
+                self.doc_embeddings = np.zeros((len(doc_items), 0))
+                return
+            matrix = np.stack([self._tfidf_row(row) for row in counts])
+            _, _, basis = np.linalg.svd(matrix, full_matrices=False)
+            dimensions = min(32, max(1, len(doc_items) - 1))
+            self.projection = basis[:dimensions].T
+            emb = matrix @ self.projection
             norms = np.linalg.norm(emb, axis=1, keepdims=True)
             norms[norms == 0] = 1e-10
             self.doc_embeddings = emb / norms
-            self.fallback_vec = vec
-            self.fallback_svd = svd
 
     def search(self, query: str, top_k: int = 5) -> List[Tuple[str, float]]:
         if self.has_st and self.model:
             q_emb = self.model.encode([query], convert_to_numpy=True, normalize_embeddings=True)[0]
         else:
-            X_q = self.fallback_vec.transform([query])
-            if X_q.nnz == 0:
+            query_row = self._tfidf_row(self._counts(query))
+            if not query_row.any():
                 # Kueri di luar kosakata TF-IDF
                 return [(d_id, 0.0) for d_id in self.doc_ids[:top_k]]
-            q_emb = self.fallback_svd.transform(X_q)[0]
+            q_emb = query_row @ self.projection
             norm = np.linalg.norm(q_emb)
             q_emb = q_emb / norm if norm > 0 else q_emb
 
